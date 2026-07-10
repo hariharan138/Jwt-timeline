@@ -1,7 +1,15 @@
 {
   "name": "jwt-timeline",
-  "version": "0.1.3",
-  "description": "Terminal JWT debug timeline visualizer",
+  "version": "0.2.0",
+  "description": "Decode JWTs and visualize their expiration timeline in your terminal — colored lifetime bars, HS256 signature verification, clock-skew testing, JSON output for CI",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hariharan138/Jwt-timeline.git"
+  },
+  "homepage": "https://github.com/hariharan138/Jwt-timeline#readme",
+  "bugs": {
+    "url": "https://github.com/hariharan138/Jwt-timeline/issues"
+  },
   "bin": {
     "jwt-timeline": "dist/cli.js"
   },
@@ -11,7 +19,8 @@
     "build": "tsc",
     "prepublishOnly": "tsc",
     "dev": "tsx src/cli.ts",
-    "start": "node dist/cli.js"
+    "start": "node dist/cli.js",
+    "test": "npm run build && node test/smoke.mjs"
   },
   "files": [
     "dist"
@@ -21,15 +30,20 @@
   },
   "keywords": [
     "jwt",
+    "jwt-decode",
     "jwt-debug",
     "jwt-cli",
     "jwt-visualizer",
+    "jwt-expiration",
+    "token",
+    "decode",
     "authentication",
-    "token-debug",
-    "node-cli",
+    "auth",
+    "oauth",
+    "cli",
+    "terminal",
     "devtools",
-    "security",
-    "jwt-expiration"
+    "security"
   ],
   "author": "Hari",
   "license": "MIT",
@@ -42,7 +56,6 @@
     "chalk": "^5.6.2",
     "commander": "^14.0.3",
     "date-fns": "^4.1.0",
-    "jose": "^6.1.3",
-    "jwt-timeline": "^0.1.2"
+    "jose": "^6.1.3"
   }
 }

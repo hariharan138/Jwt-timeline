@@ -14,36 +14,48 @@
 
 ---
 
+Paste a JWT, instantly see where it is in its lifetime — no install needed:
+
+```bash
+npx jwt-timeline eyJhbGciOi...
+```
+
+```
+Issued (iat)    : 2026-03-04 10:00:00 IST
+Not Before (nbf): not set
+Expires (exp)   : 2026-03-04 12:00:00 IST
+Current time    : 2026-03-04 11:30:00 IST
+
+Timeline (50 chars = full token lifetime):
+  [██████████████████████████████████████─────────────]
+   ^Issued                              ^Now          ^Expires
+  Valid • ~30 min remaining
+```
+
+---
+
 ## ✨ Why jwt-timeline?
 
-Debugging JWTs from logs is painful.
+Debugging JWTs from logs is painful — copy token, paste into a website (⚠️ never paste production tokens into websites), squint at unix timestamps, do timezone math in your head.
 
-`jwt-timeline` gives you:
+`jwt-timeline` decodes locally and shows you:
 
-* 📅 Issued time (`iat`)
-* ⏳ Not-before time (`nbf`)
-* 🕒 Expiration time (`exp`)
-* 📊 Visual lifetime progress bar
-* 🟢 Valid / 🟡 Expiring / 🔴 Expired status
-* 🔐 Optional signature verification
-* 🧪 Clock skew testing
-
-All directly inside your terminal.
+* 📅 Issued time (`iat`), ⏳ not-before (`nbf`), 🕒 expiration (`exp`) — as human dates in your timezone
+* 🪪 All payload claims (`sub`, `iss`, `aud`, `scope`, roles, …) decoded and printed
+* 📊 Visual lifetime progress bar, with live `--watch` countdown mode
+* 🟢 Valid / 🟡 Expiring / 🔴 Expired status at a glance
+* 🔐 Signature verification — HS256/384/512 via `--secret`, RS/ES via `--jwks` (works with Auth0, Cognito, Keycloak, …)
+* 📋 Paste-friendly: `Bearer eyJ...` and full `Authorization:` headers accepted as-is
+* 🧪 Clock skew testing with `--skew` and `--now`
+* 🤖 `--json` mode for CI pipelines
 
 ---
 
 # 📦 Installation
 
-### 🌍 Global Install
-
 ```bash
-npm install -g jwt-timeline
-```
-
-### ⚡ Run Without Installing
-
-```bash
-npx jwt-timeline <jwt>
+npm install -g jwt-timeline    # global install
+npx jwt-timeline <jwt>         # or run without installing
 ```
 
 > Requires Node.js 18+
@@ -98,50 +110,41 @@ jwt-timeline <jwt> --skew 60 --width 80
 
 # 🔐 Signature Verification
 
-Supports shared-secret algorithms:
-
-* HS256
-* HS384
-* HS512
+### Shared secret (HS256 / HS384 / HS512)
 
 ```bash
 jwt-timeline --file token.txt --secret mysecret
 ```
 
+### Public key via JWKS (RS256 / ES256 / …)
+
+Works with Auth0, Cognito, Keycloak, and any OIDC provider:
+
+```bash
+# Auto-discover the JWKS from the token's iss claim
+jwt-timeline <jwt> --jwks
+
+# Or pass the JWKS URL explicitly
+jwt-timeline <jwt> --jwks https://your-tenant.auth0.com/.well-known/jwks.json
+```
+
 Example output:
 
 ```
-Signature check : valid (HS256)
+Signature check : valid (RS256)
 ```
 
-If invalid:
-
-```
-Signature check : invalid (signature verification failed)
-```
-
-> Future support planned for RS/ES/JWKS.
+An **expired token with a correct signature still shows `valid`** — expiry is
+reported separately on the timeline, so you can tell "expired" apart from "forged".
 
 ---
 
-# 📊 Example Output
+# ⏱ Watch Mode
 
-```
-┌─────────────────────────────┐
-│     jwt timeline debug      │
-│          v0.1 · IST HH      │
-└─────────────────────────────┘
+Live countdown that re-renders every second — watch your token expire in real time:
 
-Issued (iat)    : 2026-03-04 10:00:00 IST
-Not Before (nbf): not set
-Expires (exp)   : 2026-03-04 12:00:00 IST
-Current time    : 2026-03-04 11:30:00 IST
-
-Timeline (50 chars = full token lifetime):
-[█████████████████████████────────────]
-
-^Issued          ^Now                  ^Expires
-Valid • ~30 min remaining
+```bash
+jwt-timeline <jwt> --watch
 ```
 
 ---
@@ -182,14 +185,16 @@ Example:
 
 # ⚙️ CLI Options
 
-| Option             | Description             | Default     |
-| ------------------ | ----------------------- | ----------- |
-| `--file <path...>` | Read JWT from file(s)   | —           |
-| `--json`           | Output structured JSON  | false       |
-| `--now <time>`     | Override current time   | system time |
-| `--skew <seconds>` | Clock skew tolerance    | 30          |
-| `--width <n>`      | Timeline width (10–200) | 50          |
-| `--secret <key>`   | Verify signature (HS*)  | —           |
+| Option             | Description                                | Default     |
+| ------------------ | ------------------------------------------ | ----------- |
+| `--file <path...>` | Read JWT from file(s)                      | —           |
+| `--json`           | Output structured JSON                     | false       |
+| `--watch`          | Live-update every second                   | false       |
+| `--now <time>`     | Override current time                      | system time |
+| `--skew <seconds>` | Clock skew tolerance                       | 30          |
+| `--width <n>`      | Timeline width (10–200)                    | 50          |
+| `--secret <key>`   | Verify signature (HS*)                     | —           |
+| `--jwks [url]`     | Verify via JWKS (RS/ES); URL auto-discovered from `iss` if omitted | — |
 
 ---
 
