@@ -1,14 +1,14 @@
 {
   "name": "jwt-timeline",
-  "version": "0.2.0",
-  "description": "Decode JWTs and visualize their expiration timeline in your terminal — colored lifetime bars, HS256 signature verification, clock-skew testing, JSON output for CI",
+  "version": "0.2.1",
+  "description": "JWT Timeline CLI for visualizing JWT expiration, decoding JSON Web Tokens, verifying JWT signatures, and debugging authentication directly from your terminal.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hariharan138/Jwt-timeline.git"
+    "url": "git+https://github.com/hariharan138/jwt-timeline.git"
   },
-  "homepage": "https://github.com/hariharan138/Jwt-timeline#readme",
+  "homepage": "https://github.com/hariharan138/jwt-timeline#readme",
   "bugs": {
-    "url": "https://github.com/hariharan138/Jwt-timeline/issues"
+    "url": "https://github.com/hariharan138/jwt-timeline/issues"
   },
   "bin": {
     "jwt-timeline": "dist/cli.js"
@@ -30,22 +30,32 @@
   },
   "keywords": [
     "jwt",
-    "jwt-decode",
-    "jwt-debug",
+    "jwt-timeline",
+    "jwt timeline",
     "jwt-cli",
+    "jwt-debugger",
+    "jwt-debug",
+    "jwt-decoder",
+    "jwt-decode",
     "jwt-visualizer",
     "jwt-expiration",
-    "token",
-    "decode",
+    "jwt-verifier",
+    "json-web-token",
     "authentication",
+    "authorization",
     "auth",
     "oauth",
+    "oidc",
+    "auth0",
+    "cognito",
+    "keycloak",
+    "security",
     "cli",
     "terminal",
-    "devtools",
-    "security"
+    "developer-tools",
+    "devtools"
   ],
-  "author": "Hari",
+  "author": "Hari Haran S",
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^25.3.3",
